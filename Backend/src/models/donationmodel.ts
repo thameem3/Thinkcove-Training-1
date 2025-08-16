@@ -7,10 +7,14 @@ const donationSchema = new mongoose.Schema(
     foodType: String,
     quantity: String,
     expiryTime: String,
-    address: String,
+    address:{ type: String, required: true },
     contactNumber: String,
     availableTime: String,
     deliveryType: String,
+    status: { type: String,
+    enum: ["pending", "accepted", "completed"],
+    default: "pending" }
+
   },
   { timestamps: true }
 );
